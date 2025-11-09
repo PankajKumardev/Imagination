@@ -1,36 +1,190 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Imagination
+
+A professional, minimalist AI image generator powered by Cloudflare Workers AI. Transform your creative ideas into stunning visuals with an intuitive, modern interface.
+
+## Features
+
+- **Professional Design**: Clean, minimal interface with Hanken Grotesk typography
+- **Side-by-Side Layout**: Generate and view images without scrolling
+- **Multiple AI Models**: Choose from SDXL Lightning, Dreamshaper 8 LCM, SDXL Base 1.0, and FLUX.1 schnell
+- **Enhanced Quality**: Automatic prompt enhancement for better image results
+- **Cost Transparency**: Clear indication of FREE vs PAID models
+- **Advanced Settings**: Customize steps, dimensions, guidance scale, and seed
+- **Example Prompts**: Quick-start with curated creative prompts
+- **Responsive Design**: Optimized for desktop and mobile devices
+
+## Tech Stack
+
+- **Framework**: Next.js 16+ (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS with custom gray/green color palette
+- **Typography**: Hanken Grotesk font family
+- **AI Provider**: Cloudflare Workers AI
+- **Enhanced Features**: Automatic prompt engineering for better quality
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone and Install
+
+```bash
+cd app
+npm install
+```
+
+### 2. Set up Cloudflare Credentials
+
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com)
+2. Navigate to **AI** → **Workers AI**
+3. Copy your **Account ID**
+4. Click **Create Token** with **Workers AI:Edit** permissions
+5. Copy the API token
+
+### 3. Configure Environment Variables
+
+Update `.env.local`:
+
+```env
+CLOUDFLARE_ACCOUNT_ID=your_account_id_here
+CLOUDFLARE_API_TOKEN=your_api_token_here
+```
+
+### 4. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser and start creating with Imagination.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Models
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Model             | Cost           | Speed  | Best For                         |
+| ----------------- | -------------- | ------ | -------------------------------- |
+| SDXL Lightning    | FREE           | ⚡⚡⚡ | General purpose, fast generation |
+| Dreamshaper 8 LCM | FREE           | ⚡⚡   | Realistic photos, portraits      |
+| SDXL Base 1.0     | FREE           | ⚡⚡   | General backup, variety          |
+| FLUX.1 schnell    | 50-100 neurons | ⚡⚡⚡ | Premium quality                  |
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── generate/
+│   │       └── route.ts      # Image generation API with enhanced prompts
+│   ├── page.tsx              # Main interface with 2-column layout
+│   ├── layout.tsx            # Global layout with Hanken Grotesk font
+│   └── globals.css           # Global styles and Tailwind config
+├── lib/
+│   ├── constants.ts          # Model definitions and configurations
+│   └── types.ts              # TypeScript type definitions
+└── .env.local                # Environment variables (not tracked)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Endpoints
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### GET /api/models
 
-## Deploy on Vercel
+Returns the list of available models.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Response:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```json
+{
+  "models": [
+    {
+      "id": "@cf/bytedance/stable-diffusion-xl-lightning",
+      "name": "SDXL Lightning",
+      "cost": "FREE",
+      "speed": "⚡⚡⚡",
+      "quality": "9/10",
+      "bestFor": "General purpose, fast generation",
+      "isBeta": true
+    }
+  ]
+}
+```
+
+### POST /api/generate
+
+Generates an image based on the provided parameters.
+
+**Request:**
+
+```json
+{
+  "model": "@cf/bytedance/stable-diffusion-xl-lightning",
+  "prompt": "A cat in space, digital art",
+  "steps": 4,
+  "width": 1024,
+  "height": 1024,
+  "guidance": 7.5,
+  "seed": 12345
+}
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "image": "base64_encoded_image_data",
+  "metadata": {
+    "model": "@cf/bytedance/stable-diffusion-xl-lightning",
+    "generationTime": 2340,
+    "cost": "FREE",
+    "dimensions": "1024x1024"
+  }
+}
+```
+
+## Error Handling
+
+The application includes comprehensive error handling for:
+
+- Invalid input validation
+- API rate limits
+- Network failures
+- Authentication issues
+- Model unavailability
+
+## Development
+
+### Building for Production
+
+```bash
+npm run build
+npm start
+```
+
+### Linting
+
+```bash
+npm run lint
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## Design Philosophy
+
+Imagination embraces minimalism and functionality:
+
+- **Clean Interface**: No gradients, focused on content
+- **Professional Typography**: Hanken Grotesk for modern readability
+- **Intuitive Layout**: Side-by-side design eliminates scrolling
+- **Quality First**: Enhanced prompt engineering for better results
+
+## Disclaimer
+
+This application uses Cloudflare Workers AI. Please review Cloudflare's terms of service and usage policies. Some models may incur costs based on usage.
